@@ -1,0 +1,38 @@
+Chọn phương án B.
+
+Giải thích
+
+Phương án B là lựa chọn phù hợp nhất vì prompt này hướng dẫn AI thực hiện theo từng bước trước khi viết chương trình. Thay vì sinh code ngay, AI sẽ phân tích cách tính thu nhập chịu thuế, các khoản giảm trừ, công thức tính của từng bậc thuế và chạy thử với một ví dụ cụ thể. Sau khi hoàn thành các bước này mới bắt đầu sinh mã nguồn.
+
+Đây là cách áp dụng kỹ thuật Chain-of-Thought (CoT), giúp AI suy luận từng bước để hạn chế các lỗi về logic, đặc biệt là khi tính thuế lũy tiến có nhiều điều kiện và nhiều mức thuế khác nhau.
+
+Ngoài ra, prompt B cũng có đầy đủ các thành phần của một prompt tốt:
+
+Role: Đóng vai Java Developer và chuyên gia tài chính.
+Task: Viết class Java tính thuế thu nhập cá nhân.
+Context: Cung cấp đầy đủ biểu thuế, mức giảm trừ và tỷ lệ bảo hiểm.
+Constraint: Yêu cầu sử dụng Java 17 và BigDecimal để tránh sai số khi tính toán tiền.
+Output Format: Quy định AI phải phân tích từng bước, chạy thử ví dụ rồi mới viết code.
+
+Việc sử dụng BigDecimal cũng giúp hạn chế sai số làm tròn, phù hợp với các bài toán liên quan đến tiền tệ.
+
+Lý do không chọn phương án A
+
+Phương án A khá ngắn và chỉ yêu cầu viết hàm tính thuế mà không đưa ra nhiều thông tin.
+
+Một số hạn chế là:
+
+Không yêu cầu AI phân tích trước khi viết code.
+Không quy định kiểu dữ liệu cần sử dụng.
+Không có ví dụ để kiểm tra kết quả.
+Không có yêu cầu về cách trình bày đầu ra.
+
+Do thiếu các thông tin này nên AI có thể hiểu khác yêu cầu hoặc viết thuật toán chưa chính xác.
+
+Lý do không chọn phương án C
+
+Phương án C tập trung vào việc tối ưu hiệu năng bằng Parallel Stream.
+
+Tuy nhiên, bài toán tính thuế thu nhập cá nhân không cần xử lý lượng dữ liệu lớn nên việc dùng Parallel Stream gần như không mang lại nhiều lợi ích.
+
+Ngoài ra, prompt này cũng không yêu cầu AI phân tích từng bước, không có ví dụ chạy thử và không đề cập đến việc sử dụng BigDecimal. Vì vậy vẫn có khả năng xảy ra lỗi trong quá trình tính toán.
